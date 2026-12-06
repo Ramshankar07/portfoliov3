@@ -7,14 +7,16 @@
 
 // ── Theme Handling ──
 const THEME_STORAGE_KEY = 'theme';
+// --bg-primary per theme (styles.css), for the mobile browser toolbar.
+const THEME_TOOLBAR_COLORS = { dark: '#080808', light: '#FAF9F6' };
 
 function applyTheme(theme) {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-        root.classList.add('dark');
-    } else {
-        root.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    // Keep the browser's own UI on the chosen theme rather than the OS one:
+    // color-scheme for scrollbars and native controls, theme-color for the
+    // toolbar. The inline script in <head> sets both for the first paint.
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_TOOLBAR_COLORS[theme]);
 }
 
 function getStoredTheme() {
@@ -166,11 +168,14 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (entry.isIntersecting) {
                     const activeId = entry.target.getAttribute('id');
                     navLinks.forEach(link => {
-                        const href = link.getAttribute('href');
-                        if (href === `#${activeId}`) {
-                            link.classList.add('active');
+                        const current = link.getAttribute('href') === `#${activeId}`;
+                        link.classList.toggle('active', current);
+                        // .active is visual only; aria-current is what tells a
+                        // screen reader which section the nav is on.
+                        if (current) {
+                            link.setAttribute('aria-current', 'true');
                         } else {
-                            link.classList.remove('active');
+                            link.removeAttribute('aria-current');
                         }
                     });
                 }
@@ -198,7 +203,9 @@ document.addEventListener('DOMContentLoaded', function() {
                 const filter = this.getAttribute('data-filter');
 
                 projectCards.forEach(card => {
-                    const categories = card.getAttribute('data-category').split(' ');
+                    // A card without data-category used to throw here and kill
+                    // filtering for every card; it now shows under "All" only.
+                    const categories = (card.dataset.category || '').split(/\s+/);
                     if (filter === 'all' || categories.includes(filter)) {
                         card.style.display = 'block';
                         card.style.opacity = '0';
@@ -325,24 +332,14 @@ document.addEventListener('DOMContentLoaded', function() {
                     return;
                 }
 
-                const resultPromise = new Promise((resolve) => {
-                    fetch('https://portfolio-chatbot-staging.picographer0214.workers.dev/api/chat', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ message: queryVal, useGemini: true })
-                    })
-                    .then(response => {
-                        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                        return response.json();
-                    })
-                    .then(data => {
-                        resolve(data.response);
+                // Same request path, timeout and failure wording as the
+                // visitor's search box; the agent receives the text either way.
+                const resultPromise = askPortfolio(queryVal)
+                    .then(answer => {
                         showNotification('Semantic query dispatched via WebMCP agent call!', 'success');
+                        return answer;
                     })
-                    .catch(err => {
-                        resolve(`Error fetching chatbot insights: ${err.message}`);
-                    });
-                });
+                    .catch(err => `Error: ${err.message}`);
 
                 e.respondWith(resultPromise);
             }
@@ -434,10 +431,94 @@ function showNotification(message, type) {
     }, 4500);
 }
 
+// ── Portfolio search request ──
+// The visitor's search box and the WebMCP `search-portfolio` tool share this
+// one path, so both get the same timeout and the same failure wording. The
+// Worker is still the staging deployment (PRODUCT.md, Open Decisions).
+const CHATBOT_API = 'https://portfolio-chatbot-staging.picographer0214.workers.dev';
+const SEARCH_TIMEOUT_MS = 20000;
+
+// Each failure names what happened and what to do next. A failed query is
+// never cleared from the field, so "press Enter" is a real retry.
+const SEARCH_FAILURES = {
+    timeout: {
+        title: 'Search timed out',
+        message: 'The search took longer than 20 seconds, so it was stopped. Your question is still in the box: press Enter to try again.',
+    },
+    offline: {
+        title: 'You are offline',
+        message: 'This device has no connection. Reconnect, then press Enter to run the search again.',
+    },
+    network: {
+        title: 'Search service unreachable',
+        message: 'The search service could not be reached. Check your connection, then press Enter to try again.',
+    },
+    'rate-limited': {
+        title: 'Too many searches',
+        message: 'Too many searches in a short time. Wait a minute, then press Enter to try again.',
+    },
+    server: {
+        title: 'Search service error',
+        message: 'The search service failed on its side. Try again in a moment, or scroll on: projects, experience and contact details are all on this page.',
+    },
+    rejected: {
+        title: 'Question not accepted',
+        message: 'The search service would not take this question. Try rephrasing it.',
+    },
+    empty: {
+        title: 'No answer',
+        message: 'The search came back without an answer. Try rephrasing the question.',
+    },
+};
+
+class SearchError extends Error {
+    constructor(kind, cause) {
+        super(SEARCH_FAILURES[kind].message, { cause });
+        this.kind = kind;
+    }
+}
+
+async function askPortfolio(query) {
+    // The signal covers the body read too, so a response that stalls
+    // mid-stream still ends at the timeout instead of spinning forever.
+    const signal = AbortSignal.timeout(SEARCH_TIMEOUT_MS);
+    const timedOut = (err) => err?.name === 'TimeoutError' || signal.aborted;
+
+    let response;
+    try {
+        response = await fetch(`${CHATBOT_API}/api/chat`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: query, useGemini: true }),
+            signal,
+        });
+    } catch (err) {
+        if (timedOut(err)) throw new SearchError('timeout', err);
+        throw new SearchError(navigator.onLine === false ? 'offline' : 'network', err);
+    }
+
+    if (!response.ok) {
+        const kind = response.status === 429 ? 'rate-limited'
+            : response.status >= 500 ? 'server'
+            : 'rejected';
+        throw new SearchError(kind, new Error(`HTTP ${response.status}`));
+    }
+
+    let data;
+    try {
+        data = await response.json();
+    } catch (err) {
+        throw new SearchError(timedOut(err) ? 'timeout' : 'server', err);
+    }
+
+    const answer = typeof data?.response === 'string' ? data.response.trim() : '';
+    if (!answer) throw new SearchError('empty');
+    return answer;
+}
+
 // ── Search Chatbot Widget Class ──
 class PortfolioChatbot {
     constructor() {
-        this.apiUrl = 'https://portfolio-chatbot-staging.picographer0214.workers.dev';
         this.isLoading = false;
         this.initializeElements();
         this.bindEvents();
@@ -447,6 +528,8 @@ class PortfolioChatbot {
         this.chatSearchForm = document.getElementById('chat-search-form');
         this.chatInput = document.getElementById('chat-input');
         this.chatSend = document.getElementById('chat-send');
+        this.chatStatus = document.getElementById('chat-status');
+        this.resultDialog = document.getElementById('search-result-modal');
     }
 
     bindEvents() {
@@ -457,18 +540,35 @@ class PortfolioChatbot {
                 this.sendMessage();
             }
         });
-        
-        // Auto focus the search widget on load - pointer devices only.
-        // On a phone this scrolled the page to the widget (measured: scrollY 747
-        // at 390x844), putting the headline, the lead and both CTAs off screen
-        // before the visitor had read a word, and opened the keyboard over what
-        // was left. preventScroll keeps even the desktop case from moving the
-        // page if the widget ever falls below the fold.
-        if (window.matchMedia('(min-width: 768px)').matches) {
-            setTimeout(() => {
-                this.chatInput?.focus({ preventScroll: true });
-            }, 600);
-        }
+
+        // No autofocus on load. Focusing the field 600ms in put keyboard and
+        // screen-reader users past the skip link and the nav before they had
+        // chosen anything: the first Tab landed on the search button, and the
+        // nav was ~40 stops away. (On phones it also scrolled the page and
+        // raised the keyboard, which is why it was already desktop-only.)
+
+        this.restoreLightDismiss();
+    }
+
+    // closedby="any" closes the dialog on a click outside it. Where the
+    // attribute is unsupported (Safari), Escape and the buttons still work;
+    // this puts the outside click back.
+    restoreLightDismiss() {
+        const dialog = this.resultDialog;
+        if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+        // Test the pointer position, not event.target: the dialog is also the
+        // target for clicks on its own padding.
+        const outside = (e) => {
+            const r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        // Press and release both outside, so a text-selection drag that ends
+        // on the backdrop does not dismiss the answer.
+        let pressedOutside = false;
+        dialog.addEventListener('pointerdown', (e) => { pressedOutside = outside(e); });
+        dialog.addEventListener('pointerup', (e) => {
+            if (pressedOutside && outside(e)) dialog.close();
+        });
     }
 
     async sendMessage() {
@@ -476,104 +576,48 @@ class PortfolioChatbot {
         if (!query || this.isLoading) return;
 
         this.setLoading(true);
-        
         try {
-            const response = await fetch(`${this.apiUrl}/api/chat`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    message: query,
-                    useGemini: true
-                })
-            });
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-
-            const data = await response.json();
-            this.showResult(data.response);
+            const answer = await askPortfolio(query);
+            this.showResult(answer);
             this.chatInput.value = '';
-            
         } catch (error) {
             console.error('Chatbot search error:', error);
-            this.showResult('Sorry, I encountered an error attempting to process your search. Please check your network and try again.');
+            const failure = SEARCH_FAILURES[error?.kind] ?? SEARCH_FAILURES.network;
+            this.showResult(failure.message, failure.title);
         } finally {
             this.setLoading(false);
         }
     }
 
-    showResult(message) {
-        const resultModal = document.getElementById('search-result-modal');
-        if (!resultModal) return;
+    showResult(message, title = 'Search Insights') {
+        const dialog = this.resultDialog;
+        if (!dialog) return;
 
-        resultModal.innerHTML = `
-            <div class="bg-white dark:bg-[#151515] border border-gray-200 dark:border-neutral-800 rounded-2xl p-8 max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl relative transition-all duration-300 transform scale-100 flex flex-col justify-between space-y-6">
-                
-                <div class="flex items-center justify-between border-b dark:border-neutral-800 pb-4">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-full flex items-center justify-center bg-black dark:bg-white text-white dark:text-black">
-                            <i class="fas fa-search text-xs"></i>
-                        </div>
-                        <h3 class="text-lg font-bold">Search Insights</h3>
-                    </div>
-                    <button id="close-result" class="text-gray-400 hover:text-black dark:hover:text-white transition-colors" aria-label="Close modal">
-                        <i class="fas fa-times text-lg"></i>
-                    </button>
-                </div>
-                
-                <div class="text-sm text-gray-600 dark:text-neutral-300 leading-relaxed font-light whitespace-pre-wrap flex-1">${message}</div>
-                
-                <div class="flex justify-end pt-4 border-t dark:border-neutral-800">
-                    <button id="ok-result" class="px-6 py-2.5 bg-black dark:bg-white text-white dark:text-black font-semibold text-xs rounded-lg hover:opacity-85">
-                        Dismiss
-                    </button>
-                </div>
-            </div>
-        `;
+        dialog.querySelector('#search-result-title').textContent = title;
+        // The reply is model output, and a prompt can steer it into emitting
+        // markup (<img onerror>…), so it goes in as text, never as HTML.
+        // whitespace-pre-wrap on the container keeps its line breaks.
+        dialog.querySelector('#search-result-body').textContent = String(message ?? '');
 
-        // Slide in overlay
-        resultModal.classList.remove('hidden');
-        document.body.classList.add('overflow-hidden'); // Disable background scroll
-
-        const closeElements = [
-            document.getElementById('close-result'),
-            document.getElementById('ok-result'),
-            resultModal
-        ];
-
-        const hideModal = () => {
-            resultModal.classList.add('hidden');
-            document.body.classList.remove('overflow-hidden');
-            // Returning focus to the field the dialog came from is correct, but
-            // it must not drag the page there.
-            this.chatInput?.focus({ preventScroll: true });
-        };
-
-        closeElements.forEach((el, index) => {
-            if (!el) return;
-            if (index === 2) {
-                // Click outside modal container
-                el.addEventListener('click', (e) => {
-                    if (e.target === resultModal) hideModal();
-                });
-            } else {
-                el.addEventListener('click', hideModal);
-            }
-        });
+        // showModal() makes the page inert, holds focus inside, closes on
+        // Escape, and on close returns focus to the field or button the search
+        // came from, without scrolling. aria-describedby reads the answer out.
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
     }
 
     setLoading(loading) {
         this.isLoading = loading;
+        this.chatSearchForm?.setAttribute('aria-busy', String(loading));
+        if (this.chatStatus) this.chatStatus.textContent = loading ? 'Searching…' : '';
         if (this.chatSend) {
-            this.chatSend.disabled = loading;
-            if (loading) {
-                this.chatSend.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i>';
-            } else {
-                this.chatSend.innerHTML = '<i class="fas fa-paper-plane text-xs"></i>';
-            }
+            // aria-disabled, not disabled: disabling the focused button drops
+            // keyboard focus to <body>, and the dialog would then hand focus
+            // back there on close. isLoading already blocks a second submit.
+            this.chatSend.setAttribute('aria-disabled', String(loading));
+            this.chatSend.innerHTML = loading
+                ? '<i class="fas fa-spinner fa-spin text-xs" aria-hidden="true"></i>'
+                : '<i class="fas fa-paper-plane text-xs" aria-hidden="true"></i>';
         }
     }
 }
@@ -660,19 +704,32 @@ function setupAgentModeDashboard() {
     });
 
     // Copy Prompt to Clipboard
-    copyBtn?.addEventListener('click', () => {
-        if (promptText) {
-            promptText.select();
-            promptText.setSelectionRange(0, 99999); // Mobile compatibility
-            
+    copyBtn?.addEventListener('click', async () => {
+        if (!promptText) return;
+        promptText.select();
+        promptText.setSelectionRange(0, 99999); // Mobile compatibility
+
+        // writeText() reports failure by rejecting, so it has to be awaited:
+        // un-awaited, the catch never ran and a denied or missing clipboard
+        // still announced success.
+        let copied = false;
+        try {
+            await navigator.clipboard.writeText(promptText.value);
+            copied = true;
+        } catch {
+            // No Clipboard API (insecure context) or permission denied: copy
+            // the selection made above the legacy way.
             try {
-                navigator.clipboard.writeText(promptText.value);
-                showNotification('Agent System Prompt copied to clipboard!', 'success');
-            } catch (err) {
-                // Fallback command
-                document.execCommand('copy');
-                showNotification('Agent System Prompt copied to clipboard!', 'success');
+                copied = document.execCommand('copy');
+            } catch {
+                copied = false;
             }
+        }
+
+        if (copied) {
+            showNotification('Agent System Prompt copied to clipboard!', 'success');
+        } else {
+            showNotification('Copy failed. The prompt is selected: press Ctrl+C or ⌘C.', 'error');
         }
     });
 }

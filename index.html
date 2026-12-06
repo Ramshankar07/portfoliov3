@@ -11,8 +11,11 @@
     <meta name="keywords" content="Ramshankar Bhuvaneswaran, AI Engineer, Forward Deployed Engineer, FDE, LLM Systems, AI Agents, Agent Workflows, RAG, Retrieval-Augmented Generation, LLM Evaluation, Eval Harness, ML Systems Engineer, ML Infrastructure, Distributed Training, LLM Inference, FSDP, vLLM, SkyPilot, Ray, GPU Kernel, CUDA, HIP, Triton, PyTorch, ROCm, AMD MI300X, Blackwell NVFP4, Northeastern University">
     <meta name="author" content="Ramshankar Bhuvaneswaran">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="theme-color" content="#080808" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+    <!-- The site defaults to dark whatever the OS prefers, so these follow the
+         chosen theme, not prefers-color-scheme: the theme script further down
+         and applyTheme() in script.js rewrite both. -->
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#080808">
 
     <link rel="canonical" href="https://ramshankar07.github.io/portfoliov3/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -140,13 +143,14 @@
     <!-- Prevent theme FOUC before body paint -->
     <script>
         (function () {
+            var t = 'dark';
             try {
-                var t = localStorage.getItem('theme');
-                if (t !== 'light' && t !== 'dark') t = 'dark';
-                document.documentElement.classList.toggle('dark', t === 'dark');
-            } catch (e) {
-                document.documentElement.classList.add('dark');
-            }
+                var s = localStorage.getItem('theme');
+                if (s === 'light' || s === 'dark') t = s;
+            } catch (e) {}
+            document.documentElement.classList.toggle('dark', t === 'dark');
+            document.querySelector('meta[name="color-scheme"]').content = t;
+            document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#080808' : '#FAF9F6';
         })();
     </script>
 
@@ -157,7 +161,7 @@
     <link rel="stylesheet" href="css/icons.css">
 
     <!-- Custom Design Styling -->
-    <link rel="stylesheet" href="styles.css?v=20261028a">
+    <link rel="stylesheet" href="styles.css?v=20261204b">
 </head>
 
 <body class="bg-[#FAF9F6] text-[#111111] dark:bg-[#080808] dark:text-[#F5F5F7] antialiased">
@@ -236,7 +240,7 @@
                         <!-- Visible headline removed by design; kept for screen readers and search. -->
                         <span class="sr-only leading-relaxed">Ramshankar Bhuvaneswaran, AI engineer: LLM systems, agents and ML infrastructure</span>
                     </h1>
-                    <p class="text-xl md:text-2xl text-gray-600 dark:text-neutral-400 leading-relaxed max-w-xl">
+                    <p class="hero-lead text-xl md:text-2xl text-gray-600 dark:text-neutral-400 leading-relaxed max-w-xl">
                         I'm <span class="serif-italic font-normal text-[#111111] dark:text-[#FFFFFF]">Ramshankar</span>. I ship LLM systems with customers: agent workflows, RAG over real ops data, and the eval harness that keeps them honest in production. I also build the stack that gets a model from experiment to production: distributed training pipelines, high-performance serving, and the <strong class="text-black dark:text-white font-medium">GPU kernels</strong> (CUDA, HIP, Triton) underneath. Recently: evaluation and RL infrastructure for coding agents at Abundant, persistent megakernels across four LLM architectures, NVFP4 Blackwell kernels (<strong class="hero-proof text-black dark:text-white font-medium">3–6×</strong> over reference), and <strong class="hero-proof text-black dark:text-white font-medium">12.1 ms/token</strong> decode on a single AMD MI300X.
                     </p>
                     <p class="hero-status">
@@ -275,7 +279,7 @@
                                         <label for="chat-input" class="sr-only">Search query</label>
                                         <i class="fas fa-search text-base"></i>
                                     </div>
-                                    <input type="text" id="chat-input" name="query" placeholder="Ask a question about Ramshankar..." required
+                                    <input type="text" id="chat-input" name="query" placeholder="Ask a question about Ramshankar..." required maxlength="500" enterkeyhint="search"
                                         class="flex-1 bg-transparent text-sm focus:outline-none border-none" toolparamdescription="The search terms or question about Ramshankar's skills, projects, or background.">
                                     <button id="chat-send" type="submit"
                                         class="text-white dark:text-black text-xs transition-all duration-200 hover:scale-105 disabled:opacity-50" aria-label="Submit search">
@@ -283,6 +287,9 @@
                                     </button>
                                 </div>
                             </form>
+                            <!-- Announces "Searching…" while a query is in flight; the
+                                 result dialog announces itself when it opens. -->
+                            <p id="chat-status" class="sr-only" role="status"></p>
                         </div>
                     </div>
                 </div>
@@ -1204,10 +1211,35 @@
         </div>
     </footer>
 
-    <!-- Search Result Modal overlay (dynamic) -->
-    <div id="search-result-modal" class="hidden fixed inset-0 bg-black/50 dark:bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-        <!-- Rendered dynamically by script.js -->
-    </div>
+    <!-- Search result dialog. script.js fills the title and body as text and
+         opens it with showModal(): the browser supplies focus containment,
+         Escape, the inert page behind it and focus return. closedby="any"
+         adds click-outside; script.js restores that where it is unsupported. -->
+    <dialog id="search-result-modal" aria-labelledby="search-result-title" aria-describedby="search-result-body" closedby="any">
+        <div class="bg-white dark:bg-[#151515] border border-gray-200 dark:border-neutral-800 rounded-2xl p-8 w-full shadow-2xl flex flex-col space-y-6">
+            <div class="flex items-center justify-between border-b dark:border-neutral-800 pb-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 rounded-full flex items-center justify-center bg-black dark:bg-white text-white dark:text-black" aria-hidden="true">
+                        <i class="fas fa-search text-xs"></i>
+                    </div>
+                    <h2 id="search-result-title" class="text-lg font-bold">Search Insights</h2>
+                </div>
+                <form method="dialog">
+                    <button id="close-result" class="text-gray-400 hover:text-black dark:hover:text-white transition-colors" aria-label="Close search result">
+                        <i class="fas fa-times text-lg" aria-hidden="true"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div id="search-result-body" class="text-sm text-gray-600 dark:text-neutral-300 leading-relaxed font-light whitespace-pre-wrap"></div>
+
+            <form method="dialog" class="flex justify-end pt-4 border-t dark:border-neutral-800">
+                <button id="ok-result" autofocus class="px-6 py-2.5 bg-black dark:bg-white text-white dark:text-black font-semibold text-xs rounded-lg hover:opacity-85">
+                    Dismiss
+                </button>
+            </form>
+        </div>
+    </dialog>
 
     <!-- Visual Agent Mode Overlay Console -->
     <div id="agent-mode-overlay" class="hidden fixed inset-0 bg-black/95 backdrop-blur-md z-50 overflow-y-auto p-6 md:p-12 flex justify-center items-center" role="dialog" aria-modal="true" aria-labelledby="agent-mode-title" tabindex="-1">
@@ -1317,7 +1349,7 @@ You are an AI assistant analyzing Ramshankar's portfolio.
     </div>
 
     <!-- Core Script Assets -->
-    <script src="script.js?v=20261027o" defer></script>
+    <script src="script.js?v=20261204a" defer></script>
     <script src="three-bg.js?v=20260920a" defer></script>
     <script src="hairline/kernel.js?v=20261005a" defer></script>
     <script src="hairline/host.js?v=20261005a" defer></script>

@@ -7,6 +7,9 @@
     <meta name="description" content="Step-by-step guide to fine-tuning Meta's Llama 3.1 8B with LoRA, quantization, and budget cloud resources. By Ramshankar Bhuvaneswaran.">
     <meta name="author" content="Ramshankar Bhuvaneswaran">
     <meta name="robots" content="index, follow">
+    <!-- Follow the chosen theme, not the OS; the theme script below rewrites both. -->
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#080808">
     <link rel="canonical" href="https://ramshankar07.github.io/portfoliov3/blogs/llama3-budget-finetuning.html">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 
@@ -44,13 +47,14 @@
     <link rel="stylesheet" href="../styles.css">
     <script>
         (function () {
+            var t = 'dark';
             try {
-                var t = localStorage.getItem('theme');
-                if (t !== 'light' && t !== 'dark') t = 'dark';
-                document.documentElement.classList.toggle('dark', t === 'dark');
-            } catch (e) {
-                document.documentElement.classList.add('dark');
-            }
+                var s = localStorage.getItem('theme');
+                if (s === 'light' || s === 'dark') t = s;
+            } catch (e) {}
+            document.documentElement.classList.toggle('dark', t === 'dark');
+            document.querySelector('meta[name="color-scheme"]').content = t;
+            document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#080808' : '#FAF9F6';
         })();
     </script>
 </head>
@@ -134,7 +138,7 @@
                 </p>
 
                 <!-- Challenge Section -->
-                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg mb-8">
+                <div class="bg-red-50 border border-red-200 rounded-xl p-6 mb-8">
                     <h2 class="text-2xl font-bold text-red-800 mb-4">The Hurdles: Time, Memory, and Disk</h2>
                     <div class="grid md:grid-cols-3 gap-6">
                         <div class="text-center">
@@ -190,11 +194,11 @@
                     <div class="grid md:grid-cols-2 gap-4">
                         <div class="text-center p-4 bg-white rounded-lg">
                             <span class="text-lg font-semibold text-green-700">81MB</span>
-                            <p class="text-sm text-green-600">Mini (rank 8)</p>
+                            <p class="text-sm text-green-700">Mini (rank 8)</p>
                         </div>
                         <div class="text-center p-4 bg-white rounded-lg">
                             <span class="text-lg font-semibold text-green-700">161MB</span>
-                            <p class="text-sm text-green-600">Medium (rank 16)</p>
+                            <p class="text-sm text-green-700">Medium (rank 16)</p>
                         </div>
                     </div>
                 </div>
@@ -515,7 +519,7 @@ srun --gres=gpu:1 --mem=32G --time=1:00:00 --pty bash
     </article>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-gray-400 text-center py-8">
+    <footer class="border-t border-gray-200 dark:border-neutral-800 text-center py-8">
         <div class="max-w-6xl mx-auto px-5">
             <p>&copy; 2024 Ramshankar Bhuvaneswaran. All rights reserved.</p>
         </div>

@@ -365,14 +365,47 @@ nav a::after {
     background: var(--text-secondary);
 }
 
-/* Chat result modal */
+/* Search result dialog: a native <dialog> opened with showModal(), so the
+   browser owns focus containment, Escape, the inert page and focus return.
+   The dialog is a transparent sizing box; the inner div is the card. No
+   page scroll lock: overscroll-behavior on both boxes stops a scroll over
+   the dialog or its backdrop from reaching the page behind it. */
+#search-result-modal {
+    width: min(42rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: 85vh;
+    max-height: 85dvh;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+#search-result-modal::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    backdrop-filter: blur(4px);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+.dark #search-result-modal::backdrop {
+    background: rgb(0 0 0 / 0.7);
+}
+
 #search-result-modal > div {
     background-color: var(--card-bg) !important;
     border-color: var(--border-color) !important;
 }
 
-#search-result-modal h3, #search-result-modal .text-gray-300 {
+#search-result-modal h2, #search-result-modal .text-gray-300 {
     color: var(--text-primary) !important;
+}
+
+/* Model replies can carry long URLs or unbroken identifiers. */
+#search-result-body {
+    overflow-wrap: anywhere;
 }
 
 /* ── Form Inputs ── */
@@ -514,10 +547,7 @@ iframe {
     /* Looping and entrance motion: off, not merely shortened. The pulse dot is
        live in the agent overlay; the chat dots and slide-in cover the widget's
        own rules above so they stay disabled wherever that markup lands. */
-    .animate-pulse,
-    
-    /* Held lit rather than mid-fade: the dot still has to read as "available". */
-    .hero-status__dot {
+    .animate-pulse {
         opacity: 1;
     }
 
@@ -572,6 +602,30 @@ iframe {
     color: var(--text-secondary) !important;
 }
 
+/* ── Contrast fix: blog callouts in dark mode ──
+   Posts use Tailwind's pastel callouts (bg-red-50 and friends, 600-800 tinted
+   text) that the monochrome remap above never covered. In dark mode the cards
+   stayed pastel while h1-h6 went to --text-primary, so every callout heading
+   rendered off-white on near-white (about 1:1), and the tinted figures on the
+   dark page measured 3.7-4:1. Dark mode gets the dark-UI version of the same
+   hues: a faint tint for surfaces, 300-step text. Light mode is unchanged, and
+   borders are already neutral via .border. Scoped to article: index.html uses
+   none of these classes.                                                  */
+.dark article .bg-red-50     { background-color: rgb(239 68 68 / 0.08); }
+.dark article .bg-blue-50,
+.dark article .bg-primary-50 { background-color: rgb(59 130 246 / 0.08); }
+.dark article .bg-green-50   { background-color: rgb(34 197 94 / 0.08); }
+.dark article .bg-yellow-50  { background-color: rgb(234 179 8 / 0.08); }
+
+.dark article .bg-red-100    { background-color: rgb(239 68 68 / 0.16); }
+.dark article .bg-green-100  { background-color: rgb(34 197 94 / 0.16); }
+.dark article .bg-yellow-100 { background-color: rgb(234 179 8 / 0.16); }
+
+.dark article :is(.text-red-600, .text-red-700, .text-red-800) { color: #FCA5A5; }
+.dark article :is(.text-blue-700, .text-blue-800, .text-primary-600, .text-primary-700, .text-primary-800) { color: #93C5FD; }
+.dark article :is(.text-green-600, .text-green-700, .text-green-800) { color: #86EFAC; }
+.dark article :is(.text-yellow-700, .text-yellow-800) { color: #FDE047; }
+
 /* ── Project metric callouts (per-card headline number) ── */
 .proj-metric {
     display: flex;
@@ -613,11 +667,21 @@ iframe {
     gap: 0.85rem;
 }
 
+/* Label beside its number while the label's longest word fits there, under
+   it once it does not. The old auto / 1fr grid squeezed the label column
+   instead: "94–98%" left 107px words ~103px, so labels ran out of the card,
+   and at 320px they widened the page by 16px. Flex wrap decides per row,
+   from the content, with no breakpoint to keep in step with the copy. */
 .proj-metric-stack .proj-metric {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     column-gap: 0.7rem;
+    row-gap: 0.3rem;
     align-items: baseline;
+}
+
+.proj-metric-stack .proj-metric__label {
+    flex: 1 1 0;
 }
 
 .proj-metric-stack .proj-metric__value {
@@ -1399,14 +1463,21 @@ iframe {
     outline: none;
 }
 
+/* In flight. aria-disabled rather than disabled (script.js), so the button
+   keeps keyboard focus; this stands in for the old disabled:opacity-50. */
+#chat-send[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: progress;
+}
+
 #chat-send:focus-visible::before {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
 
-/* ── Search result modal ──
-   script.js renders this dialog's markup, so its two controls can only be
-   sized from here: the close glyph was ~18x20 and Dismiss was 36px tall. */
+/* ── Search result dialog controls ──
+   The close glyph was ~18x20 and Dismiss was 36px tall; both get real
+   44px targets here. */
 #close-result {
     display: inline-flex;
     align-items: center;
@@ -1518,15 +1589,9 @@ iframe {
     border-radius: 999px;
     background: var(--status-live);
     flex: none;
-    animation: status-blink 2.4s ease-in-out infinite;
 }
-
-/* A slow fade rather than a hard on/off: the point is "this is current", not
-   "look here". Bottoms out at 0.3 so the dot never fully disappears and the
-   row never reads as broken. */
-@keyframes status-blink {
-    50% { opacity: 0.3; }
-}
+/* Static on purpose. Availability is a fact, not live data, and the label
+   beside the dot already says it; a looping fade only simulated liveness. */
 
 /* ============================================
    CONTACT
@@ -2003,7 +2068,32 @@ main > section {
     overflow: visible;
     color: var(--text-primary);
     opacity: var(--fade);
-    transform: translateX(calc((1 - var(--fade)) * var(--from) * 2rem));
+    --travel: 2rem;
+    transform: translateX(calc((1 - var(--fade)) * var(--from) * var(--travel)));
+}
+
+/* Below 1424px the mark stands on the end of the title rule, inside the
+   column, with only the 24px px-6 gutter between it and the screen edge. A
+   2rem slide carried every faded mark 8px past that edge, which made the page
+   8px wider than the screen on every phone and tablet (16px at 320, with the
+   metric rows). Half the travel keeps the same entrance inside the gutter. */
+@media (max-width: 1423px) {
+    .section-mark {
+        --travel: 1rem;
+    }
+}
+
+/* ── Hero lead on phones ──
+   At text-xl with relaxed leading the paragraph filled the entire first
+   screen of a 390x844 phone, with "View Systems I've Built" starting below
+   it, and at 320x568 nearly two screens down. One step smaller and a little
+   tighter on phones and landscape phones brings the status line and both
+   actions up without touching the copy. Desktop keeps the Lead step. */
+@media (max-width: 767px), (max-height: 500px) and (pointer: coarse) {
+    .hero-lead {
+        font-size: 1.125rem;
+        line-height: 1.6;
+    }
 }
 
 @media (min-width: 1424px) {

@@ -416,9 +416,13 @@ input, textarea, select {
     transition: all 0.3s ease;
 }
 
+/* Full opacity: at 0.6 the search placeholder measured ~2.4:1 (light) and
+   ~3.3:1 (dark) on the bar's --bg-secondary. The secondary token alone is
+   ~5.1:1 / ~7.4:1 and still reads lighter than typed --text-primary.
+   opacity: 1 also overrides Firefox's dimmed UA placeholder. */
 input::placeholder, textarea::placeholder {
     color: var(--text-secondary) !important;
-    opacity: 0.6;
+    opacity: 1;
 }
 
 input:focus, textarea:focus, select:focus {

@@ -1,0 +1,32 @@
+# agents.txt
+# Standard: https://agents-txt.com
+# Site: https://ramshankar07.github.io/portfoliov3/
+# Profile: https://ramshankar07.github.io/portfoliov3/llms.txt
+
+WebMCP: https://ramshankar07.github.io/portfoliov3/
+
+Name: Ramshankar Bhuvaneswaran
+Role: AI Engineer
+Summary: Ships LLM systems with customers: agent workflows, RAG over real ops data, and the eval harness that keeps them honest in production. Also builds training and inference infrastructure, including distributed training, high-performance serving, and GPU kernels.
+Education: M.S. Information Systems, Northeastern University (2025); B.Tech. Computer Science, Anna University (2023)
+Focus: training and inference stacks; distributed training (FSDP, Ray, Kubernetes, SkyPilot, SLURM); high-performance inference (vLLM, ONNX); GPU kernels (CUDA, HIP, Triton, CuteDSL, PTX)
+Skills: C++, Python, CUDA, HIP, Triton, PyTorch, vLLM, verl, FSDP, Ray, SkyPilot, Kubernetes, LLVM, ROCm MI300X, Blackwell NVFP4
+
+Achievements:
+- GPUMODE NVFP4 Blackwell leaderboards: 42nd Grouped GEMM, 95th Gated Dual GEMM; 3-6x over the challenge reference kernel.
+- Merged fix in HuggingFace transformers (PR #46084): Mamba2 cached forward pass for multi-token inputs, unblocking chunked prefill and speculative decoding.
+- Merged LLVM libc refactor (PR #175396): header-only ilogbf128.
+- Built the Northeastern chatbot speech interface (TTS + FastConformer RNNT ASR); vLLM serving-path optimization took it from 12 to 32+ concurrent sessions.
+- Ported Qwen transformer kernels from CUDA to ROCm/HIP for AMD MI300X: 12.1 ms/token decode at 79-83% of peak HBM bandwidth.
+- Architected a three-cluster SkyPilot RL training pipeline (trainer / FastAPI+Redis queue / spot GPU workers) that survives spot preemption by requeueing rollouts.
+- Accelerated Mixtral/Llama fine-tuning 42% on 8xA100 FSDP and cut OOM failures 85% through systematic memory profiling.
+- Shipped a LangGraph-based RAG operations assistant for a hotel client.
+- Authored BitSkip (arXiv:2510.23766) on the compositional effects of quantization and early exit in LLMs.
+- Open PR to vllm-project/llm-compressor (#2323): AWQ option to consider smooth-layer quantization in scale search.
+- Cincinnatus LLC (client: Google), Nov 2026 to present: expert-level ML systems tasks, reference solutions, and evaluation rubrics for frontier LLMs on distributed training and GPU kernel optimization.
+- Abundant, Aug 2026 to Nov 2026: evaluation and RL rollout infrastructure for coding agents in Harbor, plus job orchestration for GPU verifiers.
+
+Contact: picographer0214@gmail.com
+LinkedIn: https://linkedin.com/in/ramshankarb
+GitHub: https://github.com/Ramshankar07
+Schedule: https://cal.com/ramshankar07

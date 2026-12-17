@@ -21,6 +21,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="img/hero-section-576.jpg">
     <link rel="agent-link" type="text/markdown" href="https://ramshankar07.github.io/portfoliov3/llms.txt" title="Plain-text Agent Markdown Link">
+    <link rel="describedby" type="text/plain" href="https://ramshankar07.github.io/portfoliov3/agents.txt" title="Agent capability and instructions">
     <meta name="agent-docs" content="https://agnts.sh/docs">
 
     <!-- Open Graph -->
@@ -57,7 +58,7 @@
           "description": "I ship LLM systems with customers: agent workflows, RAG over real ops data, and the eval harness that keeps them honest in production.",
           "url": "https://ramshankar07.github.io/portfoliov3/",
           "image": "https://ramshankar07.github.io/portfoliov3/img/hero-section.jpg",
-          "email": "mailto:bhuvaneshwaran.r@northeastern.edu",
+          "email": "mailto:picographer0214@gmail.com",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Boston",
@@ -223,7 +224,7 @@
         <a href="https://github.com/Ramshankar07" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
         <a href="https://linkedin.com/in/ramshankarb" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
         <a href="https://ramshankar07.substack.com" target="_blank" rel="noopener noreferrer" title="Substack" aria-label="Substack newsletter"><i class="fas fa-blog"></i></a>
-        <a href="mailto:bhuvaneshwaran.r@northeastern.edu" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <a href="mailto:picographer0214@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
     </nav>
 
     <!-- Hero Section -->
@@ -1031,7 +1032,7 @@
                             <p class="note-src" aria-hidden="true">Read on Substack <i class="fas fa-arrow-right"></i></p>
                         </li>
                         <li class="note">
-                            <p class="note-meta"><time datetime="2025-09-11">Sep 11, 2025</time> &#183; Kernels</p>
+                            <p class="note-meta"><time datetime="2025-09-11">Sep 11, 2025</time> &#183; Inference</p>
                             <h4 class="note-title"><a href="https://ramshankar07.substack.com/p/optimizing-llms-on-amd-mi300x-what" target="_blank" rel="noopener noreferrer">Optimizing LLMs on AMD MI300X</a></h4>
                             <p class="note-dek">A deep dive into porting transformer kernels from NVIDIA CUDA to AMD ROCm/HIP, achieving 12.1ms token generation with 83% memory bandwidth.</p>
                             <p class="note-src" aria-hidden="true">Read on Substack <i class="fas fa-arrow-right"></i></p>
@@ -1151,7 +1152,7 @@
                     </p>
 
                     <div class="flex gap-4 flex-wrap">
-                        <a href="mailto:bhuvaneshwaran.r@northeastern.edu?subject=AI%20engineering%20role%20%E2%80%94%20let%27s%20talk" class="hero-btn-primary px-8 py-3.5 font-medium rounded-lg text-sm transition-all duration-300">
+                        <a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role%20%E2%80%94%20let%27s%20talk" class="hero-btn-primary px-8 py-3.5 font-medium rounded-lg text-sm transition-all duration-300">
                             Email me
                         </a>
                         <a href="https://linkedin.com/in/ramshankarb" target="_blank" rel="noopener noreferrer" class="hero-btn-outline px-8 py-3.5 border font-medium rounded-lg text-sm transition-all duration-300">
@@ -1160,7 +1161,7 @@
                     </div>
 
                     <p class="text-sm text-gray-500">
-                        Or reply straight to <a href="mailto:bhuvaneshwaran.r@northeastern.edu" class="contact-inline">bhuvaneshwaran.r@northeastern.edu</a>.
+                        Or reply straight to <a href="mailto:picographer0214@gmail.com" class="contact-inline">picographer0214@gmail.com</a>.
                     </p>
                 </div>
 
@@ -1207,7 +1208,7 @@
                 <figcaption class="footer-gpu__caption">RTX 5090 &middot; <span data-hairline-read aria-live="polite">Founders Edition</span></figcaption>
             </figure>
             <p>&copy; 2026 Ramshankar Bhuvaneswaran. All rights reserved.</p>
-            <p class="text-xs text-gray-400">AI Agent friendly. Exposing plain-text links in accordance with <a href="https://agnts.sh/docs" target="_blank" class="underline hover:text-black dark:hover:text-white" rel="noopener noreferrer">agnts.sh/docs</a>. Try activating [Agent Mode] in the navigation bar.</p>
+            <p class="text-xs text-gray-400">AI Agent friendly. Agent instructions live in <a href="agents.txt" class="underline hover:text-black dark:hover:text-white">agents.txt</a> and <a href="llms.txt" class="underline hover:text-black dark:hover:text-white">llms.txt</a>. Try activating [Agent Mode] in the navigation bar.</p>
         </div>
     </footer>
 
@@ -1289,54 +1290,32 @@ GET /api/chat {
                     </div>
                 </div>
                 
-                <!-- AI Agent System Prompt -->
+                <!-- Hosted agent instructions. Kept out of the page HTML so
+                     crawlers do not index a second, hidden profile. -->
                 <div class="space-y-4">
                     <div class="flex justify-between items-center border-b border-neutral-900 pb-2">
-                        <h3 class="text-sm font-bold text-white uppercase">System Prompt</h3>
+                        <h3 class="text-sm font-bold text-white uppercase">Agent instructions</h3>
                         <button id="copy-prompt-btn" data-touch-target class="text-xs hover:text-white text-neutral-500 flex items-center gap-1.5 transition-colors">
-                            <i class="fas fa-copy"></i> Copy Prompt
+                            <i class="fas fa-copy"></i> Copy agents.txt
                         </button>
                     </div>
-                    <label for="agent-prompt-text" class="sr-only">Agent system prompt (read-only)</label>
-                    <textarea id="agent-prompt-text" readonly class="w-full h-64 p-4 text-[10px] text-neutral-400 bg-neutral-900/60 border border-neutral-900 rounded-xl focus:outline-none scrollbar-thin"># Ramshankar Bhuvaneswaran - Agent Instructions
-You are an AI assistant analyzing Ramshankar's portfolio.
-- Profile: AI Engineer. I ship LLM systems with customers: agent workflows, RAG over real ops data, and the eval harness that keeps them honest in production. Also an ML systems engineer: training and inference infrastructure. Graduate of Northeastern MSIS (2025).
-- Main Link: https://ramshankar07.github.io/portfoliov3/llms.txt (Plain-text markdown specs)
-- Standard Docs: https://agnts.sh/docs
-- Focus: building and benchmarking training + inference stacks; distributed training (FSDP, Ray, Kubernetes, SkyPilot, SLURM); high-performance inference (vLLM, ONNX); GPU kernels (CUDA, HIP, Triton, CuteDSL, PTX).
-- Key Skills: C++, Python, CUDA, HIP, Triton, PyTorch, vLLM, verl, FSDP, Ray, SkyPilot, Kubernetes, LLVM, ROCm MI300X, Blackwell NVFP4.
-- Key Achievements:
-  - GPUMODE NVFP4 Blackwell leaderboards: 42nd Grouped GEMM, 95th Gated Dual GEMM.
-  - Merged fix in HuggingFace transformers (PR #46084): Mamba2 cached forward pass for multi-token inputs, unblocking chunked prefill and speculative decoding.
-  - Built the Northeastern chatbot's speech interface (TTS + FastConformer RNNT ASR); vLLM serving-path optimization took it from 12 to 32+ concurrent sessions.
-  - Ported Qwen transformer kernels from CUDA to ROCm/HIP for AMD MI300X: 12.1 ms/token decode at 79-83% of peak HBM bandwidth.
-  - Architected a three-cluster SkyPilot RL training pipeline (trainer / FastAPI+Redis queue / spot GPU workers) that survives spot preemption by requeueing rollouts.
-  - Accelerated Mixtral/Llama fine-tuning 42% on 8xA100 FSDP and cut OOM failures 85% through systematic memory profiling.
-  - Shipped LangGraph-based RAG operations assistant for CDF hotel client.
-  - Authored "BitSkip" (arXiv:2510.23766) on the compositional effects of quantization and early exit in LLMs.
-  - Open PR to vllm-project/llm-compressor (#2323): AWQ option to consider smooth-layer quantization in scale search.
-  - At Cincinnatus LLC (client: Google), Nov 2026 to present: designing expert-level ML systems tasks, reference solutions, and evaluation rubrics for frontier LLMs on distributed training (FSDP, tensor/pipeline parallelism) and GPU kernel optimization (Pallas, Triton, JAX, PyTorch).
-  - At Abundant (Aug 2026 to Nov 2026): evaluation and RL rollout infrastructure for coding agents in Harbor, plus job orchestration for GPU verifiers.
-- Honest scope note: multi-GPU experience tops out at 8xA100 single-node FSDP plus multi-cluster spot fleets; no large-cluster (100+ GPU) production experience.
-- Contact via email, LinkedIn, or Cal.com scheduling link on this page.</textarea>
+                    <p class="text-[11px] text-neutral-400 leading-relaxed">The agent-facing profile is hosted as a plain-text file, not inlined in this page.</p>
+                    <a href="agents.txt" class="inline-flex items-center gap-1 text-xs text-neutral-300 hover:text-white">
+                        Open agents.txt <i class="fas fa-external-link-alt icon-inline ml-0.5"></i>
+                    </a>
                 </div>
                 
             </div>
             
-            <!-- Raw Markdown Viewer -->
+            <!-- Hosted profile summary -->
             <div class="space-y-4 pt-4 border-t border-neutral-800">
                 <div class="flex justify-between items-center">
-                    <h3 class="text-sm font-bold text-white uppercase">Raw Profile Markdown</h3>
-                    <a href="https://ramshankar07.github.io/portfoliov3/llms.txt" target="_blank" class="text-xs text-neutral-500 hover:text-white flex items-center gap-1 transition-colors" rel="noopener noreferrer">
+                    <h3 class="text-sm font-bold text-white uppercase">Site summary</h3>
+                    <a href="llms.txt" class="text-xs text-neutral-500 hover:text-white flex items-center gap-1 transition-colors">
                          llms.txt <i class="fas fa-external-link-alt icon-inline ml-0.5"></i>
                     </a>
                 </div>
-                <div class="bg-neutral-900/40 border border-neutral-900 p-6 rounded-xl text-[10px] text-neutral-400 max-h-48 overflow-y-auto space-y-4">
-                    <p># Ramshankar Bhuvaneswaran</p>
-                    <p>AI Engineer. I ship LLM systems with customers: agent workflows, RAG over real ops data, and the eval harness that keeps them honest in production. I also build the training and inference stack: distributed training pipelines, high-performance serving, and the GPU kernels underneath.</p>
-                    <p>## Education<br>- M.S. Information Systems, Northeastern University (2025)<br>- B.Tech. Computer Science, Anna University (2023)</p>
-                    <p>## Core Achievements<br>- Fixed Mamba2 chunked-prefill correctness in HuggingFace transformers (merged PR #46084).<br>- Refactored math libraries in LLVM compiler libc project.<br>- Placed 42nd (Grouped GEMM) and 95th (Gated Dual GEMM) in the GPUMODE NVFP4 Blackwell challenge.<br>- Designed Ray + Kubernetes cluster orchestration for distributed training, with CUDA/CUTLASS kernel optimizations.<br>- Built a three-cluster SkyPilot RL pipeline with preemption-tolerant spot GPU workers.<br>- 12.1 ms/token Qwen decode on AMD MI300X at 79-83% of peak HBM bandwidth.<br>- Scaled the Northeastern chatbot speech pipeline from 12 to 32+ concurrent sessions via vLLM serving-path optimization.</p>
-                </div>
+                <p class="text-[11px] text-neutral-400 leading-relaxed">Machine readers should use the hosted text files rather than scraping this dashboard.</p>
             </div>
             
         </div>
@@ -1349,7 +1328,7 @@ You are an AI assistant analyzing Ramshankar's portfolio.
     </div>
 
     <!-- Core Script Assets -->
-    <script src="script.js?v=20261204a" defer></script>
+    <script src="script.js?v=20261217b" defer></script>
     <script src="three-bg.js?v=20260920a" defer></script>
     <script src="hairline/kernel.js?v=20261005a" defer></script>
     <script src="hairline/host.js?v=20261005a" defer></script>

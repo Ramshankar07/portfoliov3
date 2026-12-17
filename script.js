@@ -628,7 +628,6 @@ function setupAgentModeDashboard() {
     const overlay = document.getElementById('agent-mode-overlay');
     const closeBtn = document.getElementById('close-agent-mode');
     const copyBtn = document.getElementById('copy-prompt-btn');
-    const promptText = document.getElementById('agent-prompt-text');
 
     if (!toggleBtn || !overlay) return;
 
@@ -703,33 +702,36 @@ function setupAgentModeDashboard() {
         }
     });
 
-    // Copy Prompt to Clipboard
+    // Copy the hosted agents.txt file. The instructions are no longer inlined
+    // in the page, so crawlers do not pick up a second hidden profile.
     copyBtn?.addEventListener('click', async () => {
-        if (!promptText) return;
-        promptText.select();
-        promptText.setSelectionRange(0, 99999); // Mobile compatibility
-
-        // writeText() reports failure by rejecting, so it has to be awaited:
-        // un-awaited, the catch never ran and a denied or missing clipboard
-        // still announced success.
         let copied = false;
         try {
-            await navigator.clipboard.writeText(promptText.value);
-            copied = true;
-        } catch {
-            // No Clipboard API (insecure context) or permission denied: copy
-            // the selection made above the legacy way.
+            const response = await fetch('agents.txt');
+            if (!response.ok) throw new Error('agents.txt missing');
+            const text = await response.text();
             try {
-                copied = document.execCommand('copy');
+                await navigator.clipboard.writeText(text);
+                copied = true;
             } catch {
-                copied = false;
+                const fallback = document.createElement('textarea');
+                fallback.value = text;
+                fallback.setAttribute('readonly', '');
+                fallback.style.position = 'fixed';
+                fallback.style.left = '-9999px';
+                document.body.appendChild(fallback);
+                fallback.select();
+                copied = document.execCommand('copy');
+                fallback.remove();
             }
+        } catch {
+            copied = false;
         }
 
         if (copied) {
-            showNotification('Agent System Prompt copied to clipboard!', 'success');
+            showNotification('agents.txt copied to clipboard!', 'success');
         } else {
-            showNotification('Copy failed. The prompt is selected: press Ctrl+C or ⌘C.', 'error');
+            showNotification('Copy failed. Open agents.txt and copy it from there.', 'error');
         }
     });
 }

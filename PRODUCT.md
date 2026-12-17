@@ -11,7 +11,7 @@ web
 Two audiences of roughly equal weight, both of whom must succeed without the other:
 
 - **Hiring managers and engineering leads** at AI labs and infrastructure teams, skimming for evidence that Ramshankar can build and scale training and inference systems. They arrive from an application, a referral, or a Substack post, usually with minutes to spare, and they are looking for specific numbers and whether those numbers name their baselines.
-- **Machine readers** — recruiter-side ATS parsing, LLM screeners, and agents. The site is deliberately instrumented for them: `llms.txt`, JSON-LD `@graph` with a Person node, a WebMCP-annotated search form (`toolname="search-portfolio"`), an Agent Mode dashboard exposing a copyable system prompt and raw profile markdown, and an `agent-link` to `agnts.sh/ramshankar?raw`.
+- **Machine readers** — recruiter-side ATS parsing, LLM screeners, and agents. The site is deliberately instrumented for them: `llms.txt`, `agents.txt`, JSON-LD `@graph` with a Person node, a WebMCP-annotated search form (`toolname="search-portfolio"`), and an Agent Mode dashboard that links to those hosted files.
 
 A secondary, non-governing audience: peer engineers from GPUMODE and the Substack readership.
 
@@ -61,7 +61,7 @@ Real, verifiable, and already on the site:
 - vLLM serving-path optimization: inter-token latency spikes 70 ms → 48 ms; sustained capacity 12 → 32+ concurrent sessions on the same hardware.
 - 8×A100 FSDP fine-tuning: 42% faster training, 85% fewer OOM failures.
 - Three-cluster SkyPilot RL pipeline (trainer / FastAPI+Redis queue / preemptible spot GPU workers) with requeue-on-preemption.
-- Merged: `huggingface/transformers` PR #46084. Open: `llvm/llvm-project` PR #175396.
+- Merged: `huggingface/transformers` PR #46084 and `llvm/llvm-project` PR #175396. Open: `vllm-project/llm-compressor` PR #2323.
 - One portrait photo (`img/hero-section.*`), two long-form blog posts, four Substack posts.
 
 **Absences future work must not fabricate:**

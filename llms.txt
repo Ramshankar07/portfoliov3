@@ -20,6 +20,9 @@
 ## Key pages
 
 - Home: https://ramshankar07.github.io/portfoliov3/
+- Work: https://ramshankar07.github.io/portfoliov3/work.html
+- Experience: https://ramshankar07.github.io/portfoliov3/experience.html
+- Writing: https://ramshankar07.github.io/portfoliov3/writing.html
 - Agent instructions: https://ramshankar07.github.io/portfoliov3/agents.txt
 - Blog — Llama 3.1 budget fine-tuning: https://ramshankar07.github.io/portfoliov3/blogs/llama3-budget-finetuning.html
 - Sitemap: https://ramshankar07.github.io/portfoliov3/sitemap.xml

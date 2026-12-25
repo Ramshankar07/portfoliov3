@@ -3,8 +3,6 @@
 # Site: https://ramshankar07.github.io/portfoliov3/
 # Profile: https://ramshankar07.github.io/portfoliov3/llms.txt
 
-WebMCP: https://ramshankar07.github.io/portfoliov3/
-
 Name: Ramshankar Bhuvaneswaran
 Role: AI Engineer
 Summary: Ships LLM systems with customers: agent workflows, RAG over real ops data, and the eval harness that keeps them honest in production. Also builds training and inference infrastructure, including distributed training, high-performance serving, and GPU kernels.

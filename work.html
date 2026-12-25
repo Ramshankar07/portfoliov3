@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work, Ramshankar Bhuvaneswaran</title>
+<meta name="description" content="GPU kernels, inference, training systems, research and upstream contributions.">
+<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#080808" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ramshankar07.github.io/portfoliov3/work.html">
+<meta property="og:title" content="Work, Ramshankar Bhuvaneswaran">
+<meta property="og:description" content="GPU kernels, inference, training systems, research and upstream contributions.">
+<meta property="og:image" content="https://ramshankar07.github.io/portfoliov3/img/hero-section.jpg">
+<meta property="og:image:alt" content="Portrait of Ramshankar Bhuvaneswaran">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramshankar07.github.io/portfoliov3/work.html">
+<meta property="og:site_name" content="Ramshankar Bhuvaneswaran">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="img/hero-section-576.jpg">
+<link rel="preload" href="assets/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=20261225a">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('nav-open')==='0')document.documentElement.classList.add('nav-closed')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button id="menu" type="button" aria-controls="nav" aria-expanded="true" hidden>Close</button>
+<nav id="nav" aria-label="Site">
+<a class="mark" href="index.html" aria-label="Ramshankar Bhuvaneswaran, home">R<i>B</i></a>
+<ul><li><a href="index.html">About</a></li><li><a href="work.html" aria-current=page>Work</a></li><li><a href="experience.html">Experience</a></li><li><a href="writing.html">Writing</a></li></ul>
+<ul><li><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role">Email</a></li><li><a href="https://linkedin.com/in/ramshankarb">LinkedIn</a></li><li><a href="https://github.com/Ramshankar07">GitHub</a></li></ul>
+</nav>
+<div id="scrim"></div>
+<main id="main" tabindex="-1">
+<h1>Work</h1>
+<p class="lede">Kernels, inference and training systems. Every number names what it was measured against.</p>
+<h2>Main <i>projects</i></h2>
+<ul class="work">
+<li><pre data-fig="nvfp4" aria-hidden="true">##### ..... ..... 
+##### ..... ..... 
+..... ..... ..... 
+..... ..... ..... 
+..... ..... ..... 
+..... ..... ..... 
+                  </pre><div><h3><a href="https://open.substack.com/pub/ramshankar07/p/gpu-mode-nvfp4-blackwell-challenge">NVFP4 tensor-core kernels on Blackwell</a></h3><p><strong>3–6×</strong> over the challenge reference kernel on a B200. Placed 42nd on GPUMODE’s Grouped GEMM leaderboard and 95th on Gated Dual GEMM.</p><p class="tools">CuteDSL, inline PTX, TMA</p></div></li>
+<li><pre data-fig="qwen" aria-hidden="true">CUDA          HIP 
++--+          +--+
+|##| ------&gt;  |##|
++--+          +--+
+                  
+HBM [##########  ]
+    79-83% of peak</pre><div><h3><a href="https://github.com/Ramshankar07/qwen600-AMD">Qwen600, ported from CUDA to ROCm</a></h3><p><strong>12.1 ms/token</strong> decode on a single AMD MI300X, at 79–83% of peak HBM bandwidth. Six transformer kernels moved to HIP.</p><p class="tools">C++, HIP, bfloat16 · <a href="https://ramshankar07.substack.com/p/optimizing-llms-on-amd-mi300x-what">Write-up</a></p></div></li>
+<li><pre data-fig="rl" aria-hidden="true">    [trainer]     
+        |         
+ queue [####  ]   
+     /  |  \      
+   [#] [#] [#]    
+    ok  ok  ok    
+   spot workers   </pre><div><h3><a href="https://github.com/Ramshankar07/Kernel-Writer-RL-v2">RL training for GPU kernel generation</a></h3><p>Trainer, job queue and spot GPU workers on three separate clusters, so a reclaimed node requeues its rollout instead of failing the run. The reward harness is hardened against hardcoded outputs and timing tricks.</p><p class="tools">SkyPilot, verl, GRPO, Redis</p></div></li>
+<li><pre data-fig="llama" aria-hidden="true">  forward         
+   [..........]   
+   [..........]   
+   [..........]   
+   [..........]   
+   [..........]   
+        backward  </pre><div><h3><a href="https://github.com/Ramshankar07/CUDA-llama3.1-inference">Llama 3.1 in pure C and CUDA</a></h3><p>Complete forward and backward passes with no framework underneath, built on Karpathy’s llm.c. RMSNorm runs <strong>2.3×</strong> over the reference kernel.</p><p class="tools">C, CUDA, bfloat16</p></div></li>
+<li><pre data-fig="ddpm" aria-hidden="true">  .:.      .  ++  
+. : :#+++::##+ :  
+  ++#: : : :#.#   
+  +##       :.#   
+   ###: :: .##+. .
+     ###+####  +  
+:+   . ++  . ++: .</pre><div><h3><a href="https://github.com/Ramshankar07/Parallelizing-Text-to-Image-Generation">Diffusion training, unblocked</a></h3><p>Profiling showed preprocessing was the bottleneck, not the GPU. A Dask worker pool gave <strong>1.48×</strong> CPU throughput scaling, and mixed precision cut wall-clock time 11%.</p><p class="tools">PyTorch, Dask, AMP</p></div></li>
+</ul>
+<h2>Upstream <i>contributions</i></h2>
+<ul class="row">
+<li><span class="when">Merged</span><div><h3><a href="https://github.com/huggingface/transformers/pull/46084">huggingface/transformers #46084</a></h3><p>Fixed the Mamba2 cached forward pass for multi-token inputs, which had blocked chunked prefill and speculative decoding.</p></div></li>
+<li><span class="when">Merged</span><div><h3><a href="https://github.com/llvm/llvm-project/pull/175396">llvm/llvm-project #175396</a></h3><p>Refactored ilogbf128 in LLVM’s libc to a header-only implementation.</p></div></li>
+<li><span class="when">Open</span><div><h3><a href="https://github.com/vllm-project/llm-compressor/pull/2323">vllm-project/llm-compressor #2323</a></h3><p>Adds an AWQ option to account for quantization of the smooth layer during scale search.</p></div></li>
+</ul>
+<h2><i>Research</i></h2>
+<ul class="row">
+<li><span class="when">arXiv 2510.23766</span><div><h3><a href="https://arxiv.org/abs/2510.23766">BitSkip</a></h3><p>How quantization and early exit combine in large language models, two inference savings usually studied apart.</p></div></li>
+<li><span class="when">Thesis, 2025</span><div><h3>ModelOpt</h3><p>Zero-shot computer vision model optimization with tree search and federated knowledge sharing. Northeastern University.</p></div></li>
+</ul>
+<h2>More <i>projects</i></h2>
+<ul class="row">
+<li><span class="when">Training</span><div><h3>SFT to DPO on SageMaker</h3><p>123K conversation samples from ETL to a served endpoint. 71% macro-AUC, with a 40% improvement in output consistency.</p></div></li>
+<li><span class="when">Vision</span><div><h3>OCR with layout detection</h3><p>ViT and CRNN over financial documents. 98% text extraction accuracy and 42% faster processing through ONNX Runtime and CUDA kernels.</p></div></li>
+<li><span class="when">Signals</span><div><h3>Two-stage arrhythmia detection</h3><p>CNN-Transformer over raw ECG. 94–98% on rhythm classification, 90–95% on ectopic beats.</p></div></li>
+<li><span class="when">Retrieval</span><div><h3><a href="https://github.com/Ramshankar07/Enhancing-Retrieval-via-GraphRAG">Medical knowledge-graph RAG</a></h3><p>Automated triplet extraction into Neo4j, so answers come back with their supporting context.</p></div></li>
+<li><span class="when">Data</span><div><h3><a href="https://github.com/Ramshankar07/Fintech-Data-Processing-ETL-Platform">SEC filings platform</a></h3><p>Airflow pipelines through S3 and Snowflake, with validation checks at each hop.</p></div></li>
+<li><span class="when">Forecasting</span><div><h3><a href="https://github.com/Ramshankar07/Stock-HMM">Stock price forecaster</a></h3><p>Multivariate Hidden Markov Models, with states selected by the Akaike criterion.</p></div></li>
+</ul>
+</main>
+<footer><span>© 2026 Ramshankar Bhuvaneswaran</span><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role">picographer0214@gmail.com</a><a href="llms.txt">llms.txt</a><a href="agents.txt">agents.txt</a></footer>
+<script src="assets/site.js?v=20261225a"></script>
+
+</body>
+</html>

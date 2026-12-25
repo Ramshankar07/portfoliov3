@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Writing, Ramshankar Bhuvaneswaran</title>
+<meta name="description" content="Posts on LLM inference, GPU kernels and ML systems.">
+<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#080808" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ramshankar07.github.io/portfoliov3/writing.html">
+<meta property="og:title" content="Writing, Ramshankar Bhuvaneswaran">
+<meta property="og:description" content="Posts on LLM inference, GPU kernels and ML systems.">
+<meta property="og:image" content="https://ramshankar07.github.io/portfoliov3/img/hero-section.jpg">
+<meta property="og:image:alt" content="Portrait of Ramshankar Bhuvaneswaran">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramshankar07.github.io/portfoliov3/writing.html">
+<meta property="og:site_name" content="Ramshankar Bhuvaneswaran">
+<meta name="twitter:card" content="summary">
+<link rel="apple-touch-icon" href="img/hero-section-576.jpg">
+<link rel="preload" href="assets/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=20261225a">
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('nav-open')==='0')document.documentElement.classList.add('nav-closed')}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<button id="menu" type="button" aria-controls="nav" aria-expanded="true" hidden>Close</button>
+<nav id="nav" aria-label="Site">
+<a class="mark" href="index.html" aria-label="Ramshankar Bhuvaneswaran, home">R<i>B</i></a>
+<ul><li><a href="index.html">About</a></li><li><a href="work.html">Work</a></li><li><a href="experience.html">Experience</a></li><li><a href="writing.html" aria-current=page>Writing</a></li></ul>
+<ul><li><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role">Email</a></li><li><a href="https://linkedin.com/in/ramshankarb">LinkedIn</a></li><li><a href="https://github.com/Ramshankar07">GitHub</a></li></ul>
+</nav>
+<div id="scrim"></div>
+<main id="main" tabindex="-1">
+<h1>Writing</h1>
+<p class="lede">Posts on LLM inference, GPU kernels and ML systems. Most are on my Substack, <a href="https://ramshankar07.substack.com/subscribe">NerdingOut on AI</a>.</p>
+<h2 hidden>Posts</h2>
+<ul class="row" style="margin-top:40px;border-top:1px solid var(--rule)">
+<li><span class="when">Oct 26, 2026</span><div><h3><a href="https://ramshankar07.substack.com/p/why-did-gpu-kernel-benchmarks-miss">Why did GPU kernel benchmarks miss Softmax Collapse?</a></h3><p>Six kernel benchmarks never test the confident margins where fp32 softmax gradients collapse. Ends with a collapse-safe kernel at 5.4× over SOL’s PyTorch reference on a B200.</p></div></li>
+<li><span class="when">Jul 29, 2026</span><div><h3><a href="https://ramshankar07.substack.com/p/kimi-k3-tokenomics-i-spent-300-so">Kimi K3 Tokenomics: Can I sell LLM inference?</a></h3><p>I rented 8×B300 nodes and served the 2.8T-parameter MoE with vLLM and Mooncake to see whether self-hosting can undercut third-party APIs.</p></div></li>
+<li><span class="when">Apr 21, 2026</span><div><h3><a href="https://ramshankar07.substack.com/p/blandai-rejected-me-so-i-profiled">BlandAI rejected me, so I profiled vLLM &amp; SGLang with Fish S2-Pro TTS on H100 SXM</a></h3><p>Median time to first audio at one request: 2.9 s on SGLang, 4.3 s on vLLM. About three-quarters of CUDA API time was stream syncs, not kernels.</p></div></li>
+<li><span class="when">Mar 13, 2026</span><div><h3><a href="https://open.substack.com/pub/ramshankar07/p/gpu-mode-nvfp4-blackwell-challenge">GPU MODE NVFP4 Blackwell Challenge</a></h3><p>The unfiltered worklog, from MLIR serialization errors to PTX-optimized SwiGLU epilogues.</p></div></li>
+<li><span class="when">Mar 4, 2026</span><div><h3><a href="https://ramshankar07.substack.com/p/amd-flydsl-is-it-enough-to-compete">AMD FlyDSL: competes with CuTe/Cutlass?</a></h3><p>Porting one fused MoE kernel to NVIDIA CuTile and AMD FlyDSL, then reading the generated IR.</p></div></li>
+<li><span class="when">Sep 11, 2025</span><div><h3><a href="https://ramshankar07.substack.com/p/optimizing-llms-on-amd-mi300x-what">Optimizing LLMs on AMD MI300X</a></h3><p>Porting transformer kernels from CUDA to ROCm/HIP.</p></div></li>
+<li><span class="when">Dec 15, 2024</span><div><h3><a href="blogs/llama3-budget-finetuning.html">How I Customized Llama 3.1 8B on a Budget</a></h3><p>A roadmap to fine-tuning with LoRA adapters, quantization and budget cloud resources.</p></div></li>
+</ul>
+</main>
+<footer><span>© 2026 Ramshankar Bhuvaneswaran</span><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role">picographer0214@gmail.com</a><a href="llms.txt">llms.txt</a><a href="agents.txt">agents.txt</a></footer>
+<script src="assets/site.js?v=20261225a"></script>
+
+</body>
+</html>

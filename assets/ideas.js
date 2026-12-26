@@ -25,7 +25,7 @@
     return body({ el: b, a: a, i: i, p: li.querySelector('p').textContent, share: +li.dataset.size || .18, depth: DEPTH[i % 6],
       kids: li.dataset.kids.split('|').map(function (k) { var s = label('span', 'kid', k); s.setAttribute('aria-hidden', 'true'); return body({ el: s, kid: 1 }); }) });
   });
-  var tiny = []; for (var k = 0; k < 15; k++) tiny.push(body({ tiny: 1, share: .018 + (k * 7 % 15) / 15 * .055, ang: k / 15 * TAU + (k % 3) * .2, depth: (k * 4 % 15) / 14, rate: .8 + (k * 11 % 15) / 15 * .5, wait: .1 + k * .12, line: k % 3 === 0 }));
+  var tiny = []; for (var k = 0; k < 15; k++) tiny.push(body({ tiny: 1, share: .018 + (k * 7 % 15) / 15 * .055, ang: k / 15 * TAU + (k % 3) * .2, depth: (k * 4 % 15) / 14, rate: .8 + (k * 11 % 15) / 15 * .5, wait: .1 + k * .12, line: 1 }));
   list.hidden = true; note.hidden = false; note.removeAttribute('aria-live');
   note.addEventListener('pointerenter', function () { reading = true; }); note.addEventListener('pointerleave', function () { reading = false; });
   note.addEventListener('focusin', function () { reading = true; }); note.addEventListener('focusout', function () { reading = false; });
@@ -104,7 +104,7 @@
     g.beginPath(); for (var i = 0; i < 40; i++) { var a = i / 40 * TAU, q = r * (1 + w * Math.sin(2 * a + clock * 2.4 + o.x * .02)); g.lineTo(o.x + sh + Math.cos(a) * q, o.y + Math.sin(a) * q); } g.closePath();
     g.fillStyle = film(o.x + sh, o.y, drift * .5 + (o.seed || 0) + (o.x + o.y) * .008); g.fill();
     var core = g.createRadialGradient(o.x + sh, o.y, 0, o.x + sh, o.y, r), c = line ? bg : ink; if (c.length === 4) c = '#' + c[1] + c[1] + c[2] + c[2] + c[3] + c[3];
-    (line ? [[.62, 'ff'], [.85, 'd0'], [1, '30']] : [[.6, 'ff'], [.76, 'd8'], [.9, '70'], [1, '00']]).forEach(function (q) { core.addColorStop(q[0], c + q[1]); }); g.fillStyle = core; g.fill();   // colour shows only near the skin
+    (line ? [[.76, 'ff'], [.92, 'dc'], [1, '70']] : [[.76, 'ff'], [.88, 'dc'], [.96, '94'], [1, '58']]).forEach(function (q) { core.addColorStop(q[0], c + q[1]); }); g.fillStyle = core; g.fill();   // colour shows only near the skin
     if (line) { g.globalAlpha = .55; g.lineWidth = 1; g.strokeStyle = ink; g.stroke(); g.globalAlpha = 1; }
     if (r > 6) { g.strokeStyle = line ? ink : bg; g.lineWidth = Math.max(1, r * .045); g.lineCap = 'round'; g.beginPath(); g.arc(o.x + sh, o.y, r * .76, 3.65, 4.3); g.stroke(); }   // the shine
   }
@@ -127,8 +127,8 @@
     var was = paused, s = spin, w = drift; paused = true; for (var i = 0; i < 240; i++) { sim(.016); spin = s; drift = w; } bits = []; paused = was; draw();
   }
   measure();
-  N.forEach(function (n) { n.x = cx + Math.cos(n.ang) * R; n.y = cy + Math.sin(n.ang) * R; n.tr = n.size; });
-  if (paused) { pop(1); settle(); } else { note.textContent = 'Pick a bubble to burst it.'; wake(); }
+  N.forEach(function (n) { n.x = cx + Math.cos(n.ang) * R; n.y = cy + Math.sin(n.ang) * R; n.tr = n.r = n.size; });   // full size, so every name shows from the first frame
+  if (paused) { pop(1); settle(); } else { note.textContent = 'Pick a bubble to burst it.'; settle(); wake(); }
   new IntersectionObserver(function (e) { seen = e[0].isIntersecting; wake(); }).observe(stage);
   d.addEventListener('visibilitychange', wake);
   still.addEventListener('change', function () { paused = still.matches; name(); if (paused) settle(); else wake(); });

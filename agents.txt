@@ -1,7 +1,7 @@
 # agents.txt
 # Standard: https://agents-txt.com
-# Site: https://ramshankar07.github.io/portfoliov3/
-# Profile: https://ramshankar07.github.io/portfoliov3/llms.txt
+# Site: https://ramshankar-bhuvaneswaran.com/
+# Profile: https://ramshankar-bhuvaneswaran.com/llms.txt
 
 Name: Ramshankar Bhuvaneswaran
 Role: AI Engineer

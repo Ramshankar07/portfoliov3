@@ -31,7 +31,7 @@ The differentiator a neighboring portfolio could not truthfully copy is **measur
 
 - Readers arrive mid-triage, often with a job description open in another tab, comparing several candidates.
 - The machine-reading path is real traffic, not a novelty: an LLM screener may summarize this site without a human ever loading the CSS. **Every substantive claim must survive tag-stripping** — nothing load-bearing may exist only inside an SVG, a background image, or JS-rendered DOM.
-- Deployment is GitHub Pages via `.github/workflows/static.yml` on push to `main`. The live URL is `https://ramshankar07.github.io/portfoliov3/`.
+- Deployment is GitHub Pages via `.github/workflows/static.yml` on push to `main`. The live URL is `https://ramshankar-bhuvaneswaran.com/`.
 - Public identity is the GitHub account **Ramshankar07**, which is not the committing git identity in this repo.
 
 ## Capabilities and Constraints

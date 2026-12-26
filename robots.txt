@@ -3,8 +3,8 @@ Allow: /
 Allow: /llms.txt
 Allow: /agents.txt
 
-Sitemap: https://ramshankar07.github.io/portfoliov3/sitemap.xml
+Sitemap: https://ramshankar-bhuvaneswaran.com/sitemap.xml
 # LLM-oriented site summary
-# https://ramshankar07.github.io/portfoliov3/llms.txt
+# https://ramshankar-bhuvaneswaran.com/llms.txt
 # Agent capability and instructions
-# https://ramshankar07.github.io/portfoliov3/agents.txt
+# https://ramshankar-bhuvaneswaran.com/agents.txt

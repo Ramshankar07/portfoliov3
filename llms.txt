@@ -2,7 +2,7 @@
 
 > AI Engineer. I ship LLM systems with customers: agent workflows, RAG over real ops data, and the eval harness that keeps them honest in production. Also an ML systems engineer: training and inference infrastructure. Portfolio and technical writing.
 
-- Site: https://ramshankar07.github.io/portfoliov3/
+- Site: https://ramshankar-bhuvaneswaran.com/
 - Contact: picographer0214@gmail.com
 - LinkedIn: https://linkedin.com/in/ramshankarb
 - GitHub: https://github.com/Ramshankar07
@@ -19,10 +19,10 @@
 
 ## Key pages
 
-- Home: https://ramshankar07.github.io/portfoliov3/
-- Work: https://ramshankar07.github.io/portfoliov3/work.html
-- Experience: https://ramshankar07.github.io/portfoliov3/experience.html
-- Writing: https://ramshankar07.github.io/portfoliov3/writing.html
-- Agent instructions: https://ramshankar07.github.io/portfoliov3/agents.txt
-- Blog — Llama 3.1 budget fine-tuning: https://ramshankar07.github.io/portfoliov3/blogs/llama3-budget-finetuning.html
-- Sitemap: https://ramshankar07.github.io/portfoliov3/sitemap.xml
+- Home: https://ramshankar-bhuvaneswaran.com/
+- Work: https://ramshankar-bhuvaneswaran.com/work.html
+- Experience: https://ramshankar-bhuvaneswaran.com/experience.html
+- Writing: https://ramshankar-bhuvaneswaran.com/writing.html
+- Agent instructions: https://ramshankar-bhuvaneswaran.com/agents.txt
+- Blog — Llama 3.1 budget fine-tuning: https://ramshankar-bhuvaneswaran.com/blogs/llama3-budget-finetuning.html
+- Sitemap: https://ramshankar-bhuvaneswaran.com/sitemap.xml

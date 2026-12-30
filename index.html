@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="img/hero-section-576.jpg">
 <link rel="preload" href="assets/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261226a">
+<link rel="stylesheet" href="assets/style.css?v=20261230a">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('nav-open')==='0')document.documentElement.classList.add('nav-closed')}catch(e){}</script>
 <script type="application/ld+json">
     {
@@ -118,7 +118,7 @@ else if(/\/index\.html$/.test(location.pathname))history.replaceState(null,'',lo
 <p>I’m currently working as a Research Collaborator at Cincinnatus LLC (client: Google), helping frontier LLMs get better at ML systems. I design expert-level tasks on distributed training and on Pallas, Triton, JAX and PyTorch kernels. I also write their reference solutions and grading rubrics, and evaluate model outputs with subject experts.</p>
 <p>Before that I was a GPU kernel engineer at Abundant and Parsewave. I built persistent megakernels for four LLM architectures, ran RL rollouts for coding agents, and designed reward signals that resist reward hacking.</p>
 <p class="live">Open to forward deployed, AI engineer, applied AI research and ML systems roles. Boston, or remote.</p>
-<p class="reach"><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role">Email me</a><a href="https://linkedin.com/in/ramshankarb">LinkedIn</a><a href="https://cal.com/ramshankar07">Book a call</a></p>
+<p class="reach"><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role"><svg class="ic mail" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 6.5h16a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1z"/><path class="flap" pathLength="1" d="M3.4 7 12 13.5 20.6 7"/></svg><span>Email me</span></a><a href="https://linkedin.com/in/ramshankarb"><svg class="ic in" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5.5 3.5h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path pathLength="1" d="M8 11v5.5"/><path pathLength="1" d="M12 16.5V11m0 2.7c0-1.7 1-2.7 2.3-2.7s2.2.9 2.2 2.7v2.8"/><circle class="dot" cx="8" cy="7.8" r="1.2"/></svg><span>LinkedIn</span></a><a href="https://cal.com/ramshankar07"><svg class="ic cal" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v12.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V6.5A1.5 1.5 0 0 1 5 5z"/><path pathLength="1" d="M3.5 9.8h17"/><path pathLength="1" d="M8 3v3.5"/><path pathLength="1" d="M16 3v3.5"/><path class="tick" pathLength="1" d="m8.7 15 2.3 2.3 4.3-4.5"/></svg><span>Book a call</span></a></p>
 </div>
 <section class="explore" aria-labelledby="h-explore">
 <h2 id="h-explore">What I’m <i>exploring</i></h2>
@@ -133,6 +133,14 @@ else if(/\/index\.html$/.test(location.pathname))history.replaceState(null,'',lo
 <li data-size="0.185" data-kids="fp32|p → 1|grad 0"><a href="https://ramshankar07.substack.com/p/why-did-gpu-kernel-benchmarks-miss" data-link="Read the post">Softmax collapse</a><p>At confident margins, fp32 softmax gradients vanish, and six kernel benchmarks never test for it.</p></li>
 </ul>
 </section></div>
+<h2>What I <i>build</i></h2>
+<ul class="row">
+<li><span class="when">With customers</span><div><p>For a hotel client, I shipped a concierge and operations agent in LangChain and LangGraph. It answers from property data with RAG, acts through MCP connectors to the booking system and PMS, and is tested by evals on every prompt change.</p></div></li>
+<li><span class="when">Training</span><div><p>Multi-GPU fine-tuning with FSDP, and cluster orchestration on Kubernetes and Ray. My three-cluster SkyPilot pipeline can lose a spot worker mid-run without losing the run.</p></div></li>
+<li><span class="when">Inference</span><div><p>Serving with vLLM behind FastAPI, moving an inference stack from CUDA to ROCm, and writing CUDA, HIP and Triton kernels when the framework is not fast enough.</p></div></li>
+<li><span class="when">Measurement</span><div><p>The part I care about most. Most of the results below started as a measurement that disagreed with someone’s assumption.</p></div></li>
+<li><span class="when">Open source</span><div><p>A merged <a href="https://github.com/huggingface/transformers/pull/46084">fix to Mamba2 cached inference</a> in Hugging Face transformers, and a merged <a href="https://github.com/llvm/llvm-project/pull/175396">libc refactor</a> in LLVM.</p></div></li>
+</ul>
 <h2>Selected <i>work</i></h2>
 <ul class="work">
 <li><pre data-fig="nvfp4" aria-hidden="true">##### ..... ..... 
@@ -165,9 +173,12 @@ HBM [##########  ]
 <li><span class="when">Apr 21, 2026</span><div><h3><a href="https://ramshankar07.substack.com/p/blandai-rejected-me-so-i-profiled">BlandAI rejected me, so I profiled vLLM &amp; SGLang with Fish S2-Pro TTS on H100 SXM</a></h3><p>Median time to first audio at one request: 2.9 s on SGLang, 4.3 s on vLLM. About three-quarters of CUDA API time was stream syncs, not kernels.</p></div></li>
 </ul>
 <p class="more"><a href="writing.html">All writing</a></p>
+<h2>Get in <i>touch</i></h2>
+<p class="touch">I’m looking for forward deployed, AI engineer, applied AI research and ML systems roles, in Boston or remote. Happy to talk through any of the numbers on this site.</p>
+<p class="reach"><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role"><svg class="ic mail" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 6.5h16a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1z"/><path class="flap" pathLength="1" d="M3.4 7 12 13.5 20.6 7"/></svg><span>Email me</span></a><a href="https://linkedin.com/in/ramshankarb"><svg class="ic in" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5.5 3.5h13a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path pathLength="1" d="M8 11v5.5"/><path pathLength="1" d="M12 16.5V11m0 2.7c0-1.7 1-2.7 2.3-2.7s2.2.9 2.2 2.7v2.8"/><circle class="dot" cx="8" cy="7.8" r="1.2"/></svg><span>LinkedIn</span></a><a href="https://cal.com/ramshankar07"><svg class="ic cal" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v12.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V6.5A1.5 1.5 0 0 1 5 5z"/><path pathLength="1" d="M3.5 9.8h17"/><path pathLength="1" d="M8 3v3.5"/><path pathLength="1" d="M16 3v3.5"/><path class="tick" pathLength="1" d="m8.7 15 2.3 2.3 4.3-4.5"/></svg><span>Book a call</span></a></p>
 </main>
 <footer><span>© 2026 Ramshankar Bhuvaneswaran</span><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role">picographer0214@gmail.com</a><a href="llms.txt">llms.txt</a><a href="agents.txt">agents.txt</a></footer>
-<script src="assets/site.js?v=20261226a"></script>
-<script src="assets/ideas.js?v=20261226a"></script>
+<script src="assets/site.js?v=20261230a"></script>
+<script src="assets/ideas.js?v=20261230a"></script>
 </body>
 </html>

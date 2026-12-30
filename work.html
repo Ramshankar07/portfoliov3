@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="img/hero-section-576.jpg">
 <link rel="preload" href="assets/red-hat-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261226a">
+<link rel="stylesheet" href="assets/style.css?v=20261230a">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('nav-open')==='0')document.documentElement.classList.add('nav-closed')}catch(e){}</script>
 </head>
 <body>
@@ -42,35 +42,35 @@
 ..... ..... ..... 
 ..... ..... ..... 
 ..... ..... ..... 
-                  </pre><div><h3><a href="https://open.substack.com/pub/ramshankar07/p/gpu-mode-nvfp4-blackwell-challenge">NVFP4 tensor-core kernels on Blackwell</a></h3><p><strong>3–6×</strong> over the challenge reference kernel on a B200.</p><p class="tools">CuteDSL, inline PTX, TMA</p></div></li>
+                  </pre><div><h3><a href="https://open.substack.com/pub/ramshankar07/p/gpu-mode-nvfp4-blackwell-challenge">NVFP4 tensor-core kernels on Blackwell</a></h3><p><strong>3–6×</strong> over the challenge reference kernel on a B200, from SwiGLU epilogues and TMA memory pipelining.</p><p class="tools">CuteDSL, inline PTX, TMA</p></div></li>
 <li><pre data-fig="qwen" aria-hidden="true">CUDA          HIP 
 +--+          +--+
 |##| ------&gt;  |##|
 +--+          +--+
                   
 HBM [##########  ]
-    79-83% of peak</pre><div><h3><a href="https://github.com/Ramshankar07/qwen600-AMD">Qwen600, ported from CUDA to ROCm</a></h3><p><strong>12.1 ms/token</strong> decode on a single AMD MI300X, at 79–83% of peak HBM bandwidth. Six transformer kernels moved to HIP.</p><p class="tools">C++, HIP, bfloat16 · <a href="https://ramshankar07.substack.com/p/optimizing-llms-on-amd-mi300x-what">Write-up</a></p></div></li>
+    79-83% of peak</pre><div><h3><a href="https://github.com/Ramshankar07/qwen600-AMD">Qwen600, ported from CUDA to ROCm</a></h3><p><strong>12.1 ms/token</strong> decode on a single AMD MI300X, at 79–83% of peak HBM bandwidth. Six transformer kernels moved to HIP. Coalesced bfloat16 access cut memory traffic roughly in half.</p><p class="tools">C++, HIP, bfloat16 · <a href="https://ramshankar07.substack.com/p/optimizing-llms-on-amd-mi300x-what">Write-up</a></p></div></li>
 <li><pre data-fig="rl" aria-hidden="true">    [trainer]     
         |         
  queue [####  ]   
      /  |  \      
    [#] [#] [#]    
     ok  ok  ok    
-   spot workers   </pre><div><h3><a href="https://github.com/Ramshankar07/Kernel-Writer-RL-v2">RL training for GPU kernel generation</a></h3><p>Supervised fine-tuning took a 7B model from <strong>0 to 20 of 100</strong> correct Triton kernels on KernelBench Level 1. Trainer, job queue and spot GPU workers on three separate clusters, so a reclaimed node requeues its rollout instead of failing the run. The reward harness is hardened against hardcoded outputs and timing tricks.</p><p class="tools">SkyPilot, verl, GRPO, Redis</p></div></li>
+   spot workers   </pre><div><h3><a href="https://github.com/Ramshankar07/Kernel-Writer-RL-v2">RL training for GPU kernel generation</a></h3><p>Supervised fine-tuning took a 7B model from <strong>0 to 20 of 100</strong> correct Triton kernels on KernelBench Level 1. Trainer, job queue and spot GPU workers on three separate clusters, so a reclaimed node requeues its rollout instead of failing the run. The reward harness is hardened against hardcoded outputs and timing tricks, and the speedup reward is clipped at 4.0× so the policy cannot farm timing gains.</p><p class="tools">SkyPilot, verl, GRPO, Redis</p></div></li>
 <li><pre data-fig="llama" aria-hidden="true">  forward         
    [..........]   
    [..........]   
    [..........]   
    [..........]   
    [..........]   
-        backward  </pre><div><h3><a href="https://github.com/Ramshankar07/CUDA-llama3.1-inference">Llama 3.1 in pure C and CUDA</a></h3><p>Complete forward and backward passes with no framework underneath, built on Karpathy’s llm.c. RMSNorm runs <strong>2.3×</strong> over the reference kernel.</p><p class="tools">C, CUDA, bfloat16</p></div></li>
+        backward  </pre><div><h3><a href="https://github.com/Ramshankar07/CUDA-llama3.1-inference">Llama 3.1 in pure C and CUDA</a></h3><p>Complete forward and backward passes with no framework underneath, built on Karpathy’s llm.c. RMSNorm runs <strong>2.3×</strong> over the reference kernel. SwiGLU runs in bfloat16 with coalesced memory access.</p><p class="tools">C, CUDA, bfloat16</p></div></li>
 <li><pre data-fig="ddpm" aria-hidden="true">  .:.      .  ++  
 . : :#+++::##+ :  
   ++#: : : :#.#   
   +##       :.#   
    ###: :: .##+. .
      ###+####  +  
-:+   . ++  . ++: .</pre><div><h3><a href="https://github.com/Ramshankar07/Parallelizing-Text-to-Image-Generation">Diffusion training, unblocked</a></h3><p>Profiling showed preprocessing was the bottleneck, not the GPU. A Dask worker pool gave <strong>1.48×</strong> CPU throughput scaling, and mixed precision cut wall-clock time 11%.</p><p class="tools">PyTorch, Dask, AMP</p></div></li>
+:+   . ++  . ++: .</pre><div><h3><a href="https://github.com/Ramshankar07/Parallelizing-Text-to-Image-Generation">Diffusion training, unblocked</a></h3><p>Profiling showed preprocessing was the bottleneck, not the GPU. A Dask worker pool gave <strong>1.48×</strong> CPU throughput scaling, and mixed precision cut wall-clock time 11%. EMA weight averaging cut loss variance 29%.</p><p class="tools">PyTorch, Dask, AMP</p></div></li>
 </ul>
 <h2>Upstream <i>contributions</i></h2>
 <ul class="row">
@@ -85,16 +85,16 @@ HBM [##########  ]
 </ul>
 <h2>More <i>projects</i></h2>
 <ul class="row">
-<li><span class="when">Training</span><div><h3>SFT to DPO on SageMaker</h3><p>123K conversation samples from ETL to a served endpoint. 71% macro-AUC, with a 40% improvement in output consistency.</p></div></li>
-<li><span class="when">Vision</span><div><h3>OCR with layout detection</h3><p>ViT and CRNN over financial documents. 98% text extraction accuracy and 42% faster processing through ONNX Runtime and CUDA kernels.</p></div></li>
-<li><span class="when">Signals</span><div><h3>Two-stage arrhythmia detection</h3><p>CNN-Transformer over raw ECG. 94–98% on rhythm classification, 90–95% on ectopic beats.</p></div></li>
-<li><span class="when">Retrieval</span><div><h3><a href="https://github.com/Ramshankar07/Enhancing-Retrieval-via-GraphRAG">Medical knowledge-graph RAG</a></h3><p>Automated triplet extraction into Neo4j, so answers come back with their supporting context.</p></div></li>
-<li><span class="when">Data</span><div><h3><a href="https://github.com/Ramshankar07/Fintech-Data-Processing-ETL-Platform">SEC filings platform</a></h3><p>Airflow pipelines through S3 and Snowflake, with validation checks at each hop.</p></div></li>
-<li><span class="when">Forecasting</span><div><h3><a href="https://github.com/Ramshankar07/Stock-HMM">Stock price forecaster</a></h3><p>Multivariate Hidden Markov Models, with states selected by the Akaike criterion.</p></div></li>
+<li><span class="when">Training</span><div><h3>SFT to DPO on SageMaker</h3><p>123K conversation samples from ETL through SFT and DPO training to a served endpoint. 71% macro-AUC, with a 40% improvement in output consistency.</p></div></li>
+<li><span class="when">Vision</span><div><h3>OCR with layout detection</h3><p>ViT and CRNN over financial documents. 98% text extraction accuracy and 42% faster processing through ONNX Runtime and CUDA kernels. Later served in production under 100 ms at P99.</p></div></li>
+<li><span class="when">Signals</span><div><h3>Two-stage arrhythmia detection</h3><p>CNN-Transformer over raw ECG. 94–98% on rhythm classification, 90–95% on ectopic beats. The beat detector adapts its rate window to each patient instead of using a fixed threshold.</p></div></li>
+<li><span class="when">Retrieval</span><div><h3><a href="https://github.com/Ramshankar07/Enhancing-Retrieval-via-GraphRAG">Medical knowledge-graph RAG</a></h3><p>Automated triplet extraction builds the graph in Neo4j, and semantic search runs over it through LangChain, so answers come back with their supporting context.</p></div></li>
+<li><span class="when">Data</span><div><h3><a href="https://github.com/Ramshankar07/Fintech-Data-Processing-ETL-Platform">SEC filings platform</a></h3><p>Airflow pipelines through S3 and Snowflake, with validation checks at each hop. Raw, transformed and denormalized tables serve both audit trails and fast reads.</p></div></li>
+<li><span class="when">Forecasting</span><div><h3><a href="https://github.com/Ramshankar07/Stock-HMM">Stock price forecaster</a></h3><p>Multivariate Hidden Markov Models on opening and closing price differences and volume. The Akaike criterion picks the number of states, which guards against overfitting.</p></div></li>
 </ul>
 </main>
 <footer><span>© 2026 Ramshankar Bhuvaneswaran</span><a href="mailto:picographer0214@gmail.com?subject=AI%20engineering%20role">picographer0214@gmail.com</a><a href="llms.txt">llms.txt</a><a href="agents.txt">agents.txt</a></footer>
-<script src="assets/site.js?v=20261226a"></script>
+<script src="assets/site.js?v=20261230a"></script>
 
 </body>
 </html>

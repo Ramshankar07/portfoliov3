@@ -54,14 +54,30 @@ h3{font-size:18px;font-weight:600;line-height:1.4;letter-spacing:-.012em}
 .intro img{width:200px;height:200px;border-radius:50%;object-fit:cover;margin-top:8px;display:block}
 .intro p+p{margin-top:14px}.intro h1+p{margin-top:24px}
 .live{display:flex;align-items:center;gap:10px;margin-top:24px}.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--live);flex:none}
-.reach{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;font-weight:500}.reach a{padding:8px 0}
+.reach{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;font-weight:500}.reach a{min-height:44px;padding:8px 0;display:inline-flex;align-items:center;gap:8px;text-decoration:none}.reach span{text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:4px}.reach a:hover span{text-decoration-color:currentColor;text-decoration-thickness:2px}
+.touch{margin-top:20px;max-width:38em;text-wrap:pretty}
+/* Contact icons: they draw themselves once on load, and each does one small thing on hover or focus */
+.ic{width:20px;height:20px;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ic .flap{transform-origin:12px 6.5px}.ic .dot{fill:currentColor;stroke:none}
+@media(prefers-reduced-motion:no-preference){
+ .ic .flap{transition:transform 260ms cubic-bezier(.3,0,.2,1)}
+ .reach a:is(:hover,:focus-visible) .flap{transform:scaleY(-1)}
+ .reach a:is(:hover,:focus-visible) .dot{animation:hop 480ms cubic-bezier(.3,0,.2,1)}
+ .hero .ic path{animation:draw 700ms 250ms cubic-bezier(.4,0,.2,1) backwards}
+ .hero a:nth-child(2) .ic path{animation-delay:400ms}.hero a:nth-child(3) .ic path{animation-delay:550ms}
+ .reach a:is(:hover,:focus-visible) .tick{animation:draw 700ms 550ms cubic-bezier(.4,0,.2,1),tick 420ms cubic-bezier(.4,0,.2,1)}
+}
+@media(max-width:380px){p.reach{column-gap:10px}.reach a{gap:6px}.ic{width:18px;height:18px}}
+@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes tick{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes hop{35%{transform:translateY(-2px)}70%{transform:translateY(.4px)}}
 .work li{display:grid;grid-template-columns:156px minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--rule)}
 .work pre{font:400 14px/1.2 var(--mono);letter-spacing:0;color:var(--mut);height:118px;white-space:pre;overflow:hidden;user-select:none;-webkit-user-select:none}
 .work li:hover pre,.work li:focus-within pre{color:var(--ink)}
 .work p{margin-top:6px}.work .tools{font-size:15px;color:var(--mut)}
 strong{font-weight:600}
 .row li{padding:20px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:156px minmax(0,1fr);gap:4px 32px}
-.row .when{font-size:15px;line-height:1.7}.row p{margin-top:4px}
+.row .when{font-size:15px;line-height:1.7}.row p{margin-top:4px}.row p:first-child{margin-top:0}
 details{margin-top:8px}summary{cursor:pointer;color:var(--mut);font-size:15px;padding:6px 0;width:max-content}summary:hover{color:var(--ink)}
 details ul{padding-left:18px;list-style:disc}details li{display:list-item!important;border:0!important;padding:4px 0!important}
 .more{margin-top:20px}
@@ -69,7 +85,7 @@ footer{margin-top:96px;padding-top:24px;padding-bottom:48px;font-size:15px;color
 @media(max-width:680px){
  main{padding-top:80px}.lede{font-size:18px}
  .intro{grid-template-columns:1fr}.intro img{width:128px;height:128px;margin:0;grid-row:1}
- .work li,.row li{grid-template-columns:1fr;gap:12px}.row li{gap:2px}
+ .work li,.row li{grid-template-columns:1fr;gap:12px}.row li{gap:2px}.reach{column-gap:18px}
  h2{margin-top:56px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}@view-transition{navigation:none}}
